@@ -2,7 +2,7 @@
 
 ![RASTRO PayPal Resolver](assets/rastro-paypal-logo.png)
 
-Consola OSINT para navegador (Chrome, Edge, Brave, Opera) que resuelve **perfiles públicos de PayPal.Me** a partir de un username, un correo o un teléfono, y documenta cada actuación con **cadena de custodia** (hash SHA-256, registro con hora UTC, informe imprimible).
+Consola OSINT para navegador (Chrome, Edge, Brave, Opera) que resuelve **perfiles públicos de PayPal.Me** a partir de un username, un correo o un teléfono, y documenta cada actuación con un **registro de integridad** (hash SHA-256, registro con hora UTC, informe imprimible).
 
 Forma parte de **RASTRO — Kit de Investigación de Fuentes Abiertas**, creado por **S3GAD3**.
 
@@ -28,10 +28,10 @@ PayPal no ofrece ninguna vía pública para saber a quién pertenece un correo o
 ## Uso
 
 1. Pulsa el icono de RASTRO: se abre la consola en una pestaña completa.
-2. Rellena **Expediente** e **Investigador/TIP** (aparecen en el informe).
+2. Rellena la referencia del caso y el identificador del investigador (campos «Expediente / Diligencias» e «Investigador / TIP»); aparecen en el informe.
 3. Elige pestaña (Username / Email / Teléfono / Lote), introduce el dato y pulsa **Ejecutar resolución** (o `Ctrl+Enter`).
 4. Revisa las **fichas**: sello POSITIVO / REVISIÓN / NEGATIVO / BLOQUEADO, confianza 0-100, campos con botón de copia, fotografía ampliable, pivotes de identidad y evidencia técnica.
-5. Exporta: **Informe policial** (HTML imprimible/PDF con fotografías incrustadas y fichero `.sha256` adjunto), JSON, CSV (Excel) o TXT. Los ficheros se guardan en `Descargas/RASTRO-PayPal/<expediente>/`.
+5. Exporta: **informe de investigación** (botón «Informe policial»; HTML imprimible/PDF con fotografías incrustadas y fichero `.sha256` adjunto), JSON, CSV (Excel) o TXT. Los ficheros se guardan en `Descargas/RASTRO-PayPal/<expediente>/`.
 
 ### Captura asistida (correo/teléfono con cuenta)
 
@@ -47,7 +47,10 @@ PayPal no ofrece ninguna vía pública para saber a quién pertenece un correo o
 - **NEGATIVO**: PayPal indica que el perfil no existe o redirige fuera del alias. Formulación correcta: *sin perfil PayPal públicamente localizable mediante este identificador en el momento de la comprobación*.
 - **BLOQUEADO**: reto de seguridad o límite de peticiones.
 
-## Cadena de custodia
+## Integridad y trazabilidad
+
+Estos registros ayudan a documentar el trabajo, pero no sustituyen los procedimientos formales de preservación de evidencias que exija cada caso.
+
 
 - SHA-256 del HTML/JSON de cada fuente, de cada fotografía y de cada captura de pantalla.
 - Copia local de la fotografía (no depende de que la URL siga viva).
@@ -56,9 +59,14 @@ PayPal no ofrece ninguna vía pública para saber a quién pertenece un correo o
 
 ## Instalación
 
-1. `chrome://extensions` (o `edge://`, `brave://`, `opera://`).
-2. Activa **Modo desarrollador** → **Cargar descomprimida** → selecciona esta carpeta.
-3. Fija el icono en la barra.
+1. Descarga el ZIP desde [Releases](https://github.com/S3GAD3/rastro-paypal/releases) y descomprímelo en una carpeta estable.
+2. Abre `chrome://extensions` (o `edge://`, `brave://`, `opera://`).
+3. Activa **Modo desarrollador** → **Cargar descomprimida** → selecciona la carpeta que contiene `manifest.json`.
+4. Fija el icono en la barra.
+
+**Actualizar.** Exporta antes el trabajo pendiente. Descarga el ZIP nuevo desde [Releases](https://github.com/S3GAD3/rastro-paypal/releases), sustituye el contenido de la misma carpeta por los archivos nuevos y pulsa **Recargar** (↻) en la tarjeta de la extensión, en `chrome://extensions` o `edge://extensions`. Si cargas la versión nueva desde otra carpeta, el navegador la trata como una extensión distinta y no verá los datos guardados por la anterior.
+
+**Desinstalar.** En `chrome://extensions` o `edge://extensions`, pulsa **Quitar** en la tarjeta de la extensión. Al quitarla se borran también los datos que guarda en el navegador, así que exporta antes lo que necesites conservar.
 
 ## Permisos
 
@@ -78,11 +86,11 @@ No se solicita acceso a otros sitios web.
 assets/          Logotipo, emblema e iconos
 background.js    Apertura/recuperación de la consola
 console.html     Interfaz
-console.css      Estilo (tema azul policial)
+console.css      Estilo (tema azul)
 js/util.js       Utilidades, normalización, candidatos, limitador de ritmo
 js/parser.js     Analizador de páginas PayPal.Me
 js/resolvers.js  PayPal.Me (HTTP y pestaña), captura asistida, Gravatar, fotos, capturas
-js/report.js     Informe policial, TXT, JSON, CSV
+js/report.js     Informe de investigación, TXT, JSON, CSV
 js/app.js        Controlador de la consola
 ```
 
