@@ -1,4 +1,4 @@
-# RASTRO PayPal Resolver v0.4.0
+# RASTRO PayPal Resolver v0.4.1
 
 ![RASTRO PayPal Resolver](assets/rastro-paypal-logo.png)
 
@@ -28,10 +28,10 @@ PayPal no ofrece ninguna vía pública para saber a quién pertenece un correo o
 ## Uso
 
 1. Pulsa el icono de RASTRO: se abre la consola en una pestaña completa.
-2. Rellena la referencia del caso y el identificador del investigador (campos «Expediente / Diligencias» e «Investigador / TIP»); aparecen en el informe.
+2. Rellena la referencia del caso y el identificador del investigador (campos «Referencia del caso» e «Investigador / ID»); aparecen en el informe.
 3. Elige pestaña (Username / Email / Teléfono / Lote), introduce el dato y pulsa **Ejecutar resolución** (o `Ctrl+Enter`).
 4. Revisa las **fichas**: sello POSITIVO / REVISIÓN / NEGATIVO / BLOQUEADO, confianza 0-100, campos con botón de copia, fotografía ampliable, pivotes de identidad y evidencia técnica.
-5. Exporta: **informe de investigación** (botón «Informe policial»; HTML imprimible/PDF con fotografías incrustadas y fichero `.sha256` adjunto), JSON, CSV (Excel) o TXT. Los ficheros se guardan en `Descargas/RASTRO-PayPal/<expediente>/`.
+5. Exporta: **informe de investigación** (botón «Informe de investigación»; HTML imprimible/PDF con fotografías incrustadas y fichero `.sha256` adjunto), JSON, CSV (Excel) o TXT. Los ficheros se guardan en `Descargas/RASTRO-PayPal/<expediente>/`.
 
 ### Captura asistida (correo/teléfono con cuenta)
 

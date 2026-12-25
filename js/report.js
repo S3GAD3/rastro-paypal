@@ -103,10 +103,10 @@ footer{padding:10px 26px 18px;color:#7a88a8;font-size:10px;border-top:1px solid 
 </style></head><body><div class="page">
 <div class="band">${emblem ? `<img src="${emblem}" alt="">` : ""}<div><h1>RASTRO · PAYPAL RESOLVER</h1><p>INFORME DE INVESTIGACIÓN EN FUENTES ABIERTAS</p></div><span class="cls">USO RESTRINGIDO</span></div>
 <div class="content">
-<h2>1. Datos de la diligencia</h2>
+<h2>1. Datos del caso</h2>
 <table>
-<tr><th>Expediente / Diligencias</th><td>${escapeHtml(session.caseId || "—")}</td></tr>
-<tr><th>Investigador / TIP</th><td>${escapeHtml(session.investigator || "—")}</td></tr>
+<tr><th>Referencia del caso</th><td>${escapeHtml(session.caseId || "—")}</td></tr>
+<tr><th>Investigador / ID</th><td>${escapeHtml(session.investigator || "—")}</td></tr>
 <tr><th>Inicio de la sesión</th><td>${escapeHtml(fmtDateTime(session.startedAt))}</td></tr>
 <tr><th>Generación del informe</th><td>${escapeHtml(fmtDateTime(generated))}</td></tr>
 <tr><th>Herramienta</th><td>RASTRO PayPal Resolver v${chrome.runtime.getManifest().version} · navegador ${escapeHtml(navigator.userAgent.match(/(Chrome|Edg|OPR|Brave)\/[\d.]+/g)?.join(" ") || "")}</td></tr>

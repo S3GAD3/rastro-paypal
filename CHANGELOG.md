@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 0.4.1
+
+- Textos de interfaz e informes con lenguaje neutro de investigación en fuentes abiertas.
+
 ## 0.4.0
 
 - Resolución automática de PayPal.Me sin cuenta: consulta HTTP directa y extracción de datos embebidos (nombre, apellidos, foto, localidad, país, verificación, tipo de cuenta, IDs internos, divisa).

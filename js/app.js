@@ -570,7 +570,7 @@ async function exportReport() {
   await downloadText(`${hash}  ${file.split("/").pop()}\n`, `${file}.sha256`, "text/plain");
   const url = URL.createObjectURL(new Blob([html], {type: "text/html"}));
   chrome.tabs.create({url});
-  log(`Informe policial exportado: ${file} · SHA-256 ${hash}`, "ok");
+  log(`Informe de investigación exportado: ${file} · SHA-256 ${hash}`, "ok");
   toast("Informe generado. Se abre una vista previa para imprimir o guardar en PDF.");
 }
 
